@@ -1,0 +1,215 @@
+/*
+ * Student board. Every selector is scoped with "cl".
+ * One palette only: blue for the interface, yellow reserved for the bus and "leaving soon".
+ */
+
+#root:has(.cl) { width: 100%; border: 0; text-align: left; }
+:root:has(.cl) { color-scheme: light; background: #f6f8fc; }
+body:has(.cl) { background: #f6f8fc; }
+
+.cl {
+    --ink: #24324d;
+    --muted: #687590;
+    --line: #e3e9f4;
+    --brand: #3f6fd1;
+    --tint: #edf2fd;
+    --soon-bg: #fdf1d3;
+    --soon-ink: #7a5a0c;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow: hidden;
+    color: var(--ink);
+    font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+    letter-spacing: normal;
+}
+
+.cl *, .cl *::before { box-sizing: border-box; }
+.cl button { font: inherit; color: inherit; cursor: pointer; }
+.cl :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.cl strong { font-weight: 600; }
+
+.cl-header, .cl-greeting, .cl-main { width: 100%; max-width: 640px; margin: 0 auto; padding-inline: 16px; }
+.cl-header { display: flex; align-items: center; padding-block: 14px; }
+.cl-brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.cl-main { flex: 1; padding-bottom: 8px; }
+
+/* ---------- Hero ---------- */
+
+.cl-hero { overflow: hidden; padding-bottom: 18px; color: #fff; }
+.cl-hero.is-day { background: linear-gradient(#4a7bd8, #8db2ee); }
+.cl-hero.is-sunset { background: linear-gradient(#45589c, #8b9fd4); }
+.cl-hero.is-night { background: linear-gradient(#1f2d55, #41598f); }
+.cl-hero:not(.is-night) .cl-stars { display: none; }
+
+.cl .cl-greeting h1 { margin: 4px 0 0; color: #fff; font: 600 24px/1.3 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: normal; }
+.cl .cl-stage { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.cl-art { display: block; width: 100%; max-width: 480px; margin: 0 auto; overflow: visible; }
+.cl-puff { opacity: 0; }
+
+/* ---------- Trip planner ---------- */
+
+.cl-planner {
+    position: relative;
+    margin-top: -18px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(36, 50, 77, 0.08);
+}
+
+.cl-from { margin: 0 2px 8px; color: var(--muted); font-size: 12px; }
+.cl-from strong { color: var(--ink); font-weight: 500; }
+
+.cl-next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+}
+
+.cl .cl-next[hidden] { display: none; }
+.cl-next.is-info { justify-content: center; background: var(--tint); color: var(--muted); font-size: 14px; }
+.cl-countdown { font-size: 16px; }
+.cl-track { flex-basis: 100%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); }
+.cl-track span { display: block; height: 100%; border-radius: inherit; background: #f6c453; transition: width 1s; }
+
+/* ---------- Departure board ---------- */
+
+.cl h2 { margin: 20px 0 0; color: var(--ink); font: 600 18px/1.4 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: normal; }
+.cl-hint { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.cl-board { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cl-row { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.cl-row.is-open { border-color: var(--brand); }
+.cl .cl-row-summary { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; width: 100%; padding: 0 12px 0 0; border: 0; background: transparent; text-align: left; }
+
+.cl-time { display: grid; align-content: center; justify-items: center; padding: 10px 4px; background: var(--tint); color: var(--brand); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cl-time small { font-size: 11px; font-weight: 500; }
+.cl-info { display: flex; flex-direction: column; justify-content: center; padding: 10px 0; overflow-wrap: anywhere; }
+.cl-destination { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.cl-destination small { color: var(--muted); font-size: 13px; font-weight: 400; }
+.cl-place, .cl-bus { color: var(--muted); font-size: 13px; }
+.cl-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
+.cl-wait { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.cl-wait.is-soon { padding: 2px 10px; border-radius: 999px; background: var(--soon-bg); color: var(--soon-ink); font-weight: 500; }
+.cl-more { color: var(--muted); font-size: 9px; }
+
+/* buses that have left stay readable, just quieter */
+.cl-row.is-left .cl-time { background: #f3f6fb; color: var(--muted); }
+.cl-row.is-left .cl-destination { font-weight: 500; }
+
+.cl-detail { padding: 14px 16px 6px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cl-line { margin: 0; padding: 0; list-style: none; }
+.cl-line li { position: relative; padding: 0 0 12px 22px; font-weight: 500; }
+.cl-line li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 9px; height: 9px; border: 2px solid var(--brand); border-radius: 50%; background: #fff; }
+.cl-line li:first-child::after { content: ""; position: absolute; left: 6px; top: 17px; bottom: -4px; width: 1px; background: var(--brand); }
+.cl-line span { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.cl-detail dl { margin: 0; border-top: 1px solid var(--line); }
+.cl-detail dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.cl-detail dt { color: var(--muted); }
+.cl-detail dd { margin: 0; font-weight: 500; text-align: right; }
+
+.cl .cl-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 400; }
+
+/* ---------- Footer ---------- */
+
+.cl-footer { margin-top: 28px; padding: 22px 16px; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 13px; }
+.cl-footer > div { max-width: 608px; margin: 0 auto; }
+.cl-footer .cl-brand { color: var(--ink); }
+.cl-footer p { margin: 8px 0 0; }
+.cl-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 500; }
+
+/* ---------- Motion (off when the device asks for less) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .cl-city { animation: cl-scroll 24s linear infinite; }
+    .cl-trees { animation: cl-scroll 7s linear infinite; }
+    .cl-road { animation: cl-road 0.6s linear infinite; }
+    .cl-wheel { transform-box: fill-box; transform-origin: center; animation: cl-spin 0.8s linear infinite; }
+    .cl-bounce { animation: cl-bounce 0.45s ease-in-out infinite alternate; }
+    .cl-cloud { translate: -60px 0; animation: cl-drift 26s linear infinite; }
+    .cl-cloud-slow { animation-duration: 40s; animation-delay: -18s; }
+    .cl-balloon { animation: cl-float 4s ease-in-out infinite alternate; }
+    .cl-stars circle { animation: cl-twinkle 2s ease-in-out infinite alternate; }
+    .cl-puff { transform-box: fill-box; transform-origin: center; animation: cl-puff 1.4s ease-out infinite; }
+    .cl-puff:nth-child(2) { animation-delay: 0.45s; }
+    .cl-puff:nth-child(3) { animation-delay: 0.9s; }
+    .cl-row { animation: cl-rise 0.35s var(--delay) ease-out backwards; }
+}
+
+@media (max-width: 600px) { .cl-art { max-width: 290px; } }
+@media (max-height: 700px) { .cl-art { max-width: 230px; } }
+
+@keyframes cl-scroll { to { translate: -360px 0; } }
+@keyframes cl-road { to { stroke-dashoffset: 80; } }
+@keyframes cl-spin { to { rotate: 360deg; } }
+@keyframes cl-bounce { to { translate: 0 -2px; } }
+@keyframes cl-drift { to { translate: 420px 0; } }
+@keyframes cl-float { to { translate: 12px -6px; } }
+@keyframes cl-twinkle { to { opacity: 0.2; } }
+@keyframes cl-puff { from { opacity: 0.8; scale: 0.4; } to { opacity: 0; scale: 1.6; translate: -40px -16px; } }
+@keyframes cl-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Street life. The first values are the still picture when motion is off. ---------- */
+
+.cl-plane { translate: 250px 0; }
+.cl-rickshaw { translate: 10px 0; }
+.cl-bike { translate: 300px 0; }
+.cl-cng { translate: 290px 0; }
+.cl-erickshaw { translate: 150px 0; }
+.cl-car { translate: 268px 0; }
+.cl-sorry { opacity: 0; font: 600 13px "Hind Siliguri", sans-serif; }
+.cl-bang { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .cl-plane { animation: cl-fly 18s linear infinite; }
+    .cl-rickshaw { animation: cl-pass 17s linear infinite; }
+    .cl-bike { animation: cl-pass 4.5s linear -2s infinite; }
+    .cl-cng { animation: cl-pass 9s linear -5s infinite; }
+    .cl-erickshaw { animation: cl-erickshaw 10s linear infinite; }
+    .cl-car { animation: cl-car 10s linear infinite; }
+    .cl-bang { animation: cl-bang 10s linear infinite; }
+    .cl-sorry { animation: cl-sorry 10s linear infinite; }
+}
+
+@keyframes cl-fly { from { translate: -260px 10px; } to { translate: 620px -8px; } }
+@keyframes cl-pass { from { translate: -200px 0; } to { translate: 560px 0; } }
+
+/* Both arrive at 40%, bump, wait while sorry is said, then drive off. */
+@keyframes cl-erickshaw {
+    0% { translate: -220px 0; rotate: 0deg; }
+    40% { translate: 209px 0; rotate: 0deg; }
+    44% { translate: 201px -7px; rotate: -12deg; }
+    48% { translate: 210px 0; rotate: 0deg; }
+    52% { translate: 206px 0; }
+    56%, 80% { translate: 210px 0; }
+    100% { translate: 560px 0; }
+}
+
+@keyframes cl-car {
+    0% { translate: 620px 0; rotate: 0deg; }
+    40% { translate: 268px 0; rotate: 0deg; }
+    44% { translate: 275px -4px; rotate: 7deg; }
+    48%, 82% { translate: 267px 0; rotate: 0deg; }
+    100% { translate: -240px 0; }
+}
+
+@keyframes cl-bang {
+    0%, 39% { opacity: 0; scale: 0.3; }
+    42% { opacity: 1; scale: 1.25; }
+    50% { opacity: 1; scale: 1; }
+    56%, 100% { opacity: 0; scale: 1; }
+}
+
+@keyframes cl-sorry {
+    0%, 45% { opacity: 0; translate: 0 8px; }
+    49%, 80% { opacity: 1; translate: 0 0; }
+    84%, 100% { opacity: 0; translate: 0 0; }
+}

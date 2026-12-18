@@ -1,0 +1,111 @@
+/*
+ * From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/popular-owl-27
+ * MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+ */
+.truck-loader {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+/* the original is drawn with content-box sizing */
+.truck-loader * {
+    box-sizing: content-box;
+}
+
+.truck-loader .truck-wrapper {
+    width: 200px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+    justify-content: flex-end;
+    overflow-x: hidden;
+}
+
+.truck-body {
+    width: 130px;
+    height: fit-content;
+    margin-bottom: 6px;
+}
+
+.truck-loader .truck-tires {
+    width: 130px;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 15px;
+    position: absolute;
+    bottom: 0;
+}
+
+.truck-tires svg {
+    width: 24px;
+}
+
+.truck-road {
+    width: 100%;
+    height: 1.5px;
+    background-color: #282828;
+    position: relative;
+    bottom: 0;
+    align-self: flex-end;
+    border-radius: 3px;
+}
+
+.truck-road::before,
+.truck-road::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    background-color: #282828;
+    border-radius: 3px;
+}
+
+.truck-road::before {
+    width: 20px;
+    right: -50%;
+    border-left: 10px solid white;
+}
+
+.truck-road::after {
+    width: 10px;
+    right: -65%;
+    border-left: 4px solid white;
+}
+
+.truck-lamp {
+    position: absolute;
+    bottom: 0;
+    right: -90%;
+    height: 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .truck-body {
+        animation: truck-motion 1s linear infinite;
+    }
+
+    .truck-road::before,
+    .truck-road::after,
+    .truck-lamp {
+        animation: truck-road 1.4s linear infinite;
+    }
+}
+
+@keyframes truck-motion {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes truck-road {
+    from { transform: translateX(0); }
+    to { transform: translateX(-350px); }
+}

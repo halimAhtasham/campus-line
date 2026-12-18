@@ -1,0 +1,65 @@
+.tp {
+    --tp-ink: var(--ink, #24324d);
+    --tp-muted: var(--muted, #687590);
+    --tp-line: var(--line, #e3e9f4);
+    --tp-brand: var(--brand, #3f6fd1);
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+}
+
+.tp * { box-sizing: border-box; }
+.tp-label { justify-self: start; color: var(--tp-muted); font-size: 13px; }
+
+.tp-box {
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid var(--tp-line);
+    border-radius: 18px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.tp-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.tp-col + .tp-col { border-left: 1px solid var(--tp-line); }
+.tp-col { position: relative; }
+.tp-title { display: block; padding: 10px 0 4px; color: var(--tp-muted); font-size: 14px; text-align: center; }
+
+.tp-wheel {
+    height: calc(var(--tp-row, 44px) * 5);
+    padding-block: calc(var(--tp-row, 44px) * 2);
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    /* rows fade out towards the top and bottom */
+    mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+}
+
+.tp-wheel::-webkit-scrollbar { display: none; }
+.tp-wheel:focus-visible { outline: 3px solid var(--tp-brand); outline-offset: -3px; border-radius: 12px; }
+
+.tp-item {
+    display: grid;
+    place-items: center;
+    height: var(--tp-row, 44px);
+    margin-inline: 14px;
+    border-radius: 12px;
+    color: var(--tp-ink);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    scroll-snap-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tp-item[aria-selected="true"] { background: var(--tp-brand); color: #fff; font-weight: 600; }
+
+.tp-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--tp-line); }
+.tp .tp-foot button { min-height: 48px; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--tp-ink); font: inherit; font-size: 16px; font-weight: 400; cursor: pointer; }
+.tp .tp-foot button + button { border-left: 1px solid var(--tp-line); }
+.tp .tp-foot .tp-clear { color: var(--tp-muted); }
+.tp .tp-foot button:hover { background: var(--tint, #edf2fd); }
+
+.tp-preview { margin: 4px 0 0; color: var(--tp-muted); font-size: 14px; text-align: center; }
+.tp-preview strong { color: var(--tp-brand); font-weight: 600; }

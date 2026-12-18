@@ -1,0 +1,106 @@
+/* Admin and login screens. Every selector is prefixed with "ad". */
+
+#root:has(.ad) { width: 100%; border: 0; text-align: left; }
+body:has(.ad) { background: #eef3fc; }
+
+.ad {
+    --ink: #14213d;
+    --muted: #5d6b85;
+    --line: #e1e8f5;
+    --brand: #2b6cd4;
+    min-height: 100svh;
+    color: var(--ink);
+    color-scheme: light;
+    font: 16px/1.45 "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: normal;
+}
+.ad *, .ad *::before { box-sizing: border-box; }
+.ad :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ad h1, .ad h2 { margin: 0; font-family: inherit; font-weight: 700; color: inherit; letter-spacing: normal; }
+.ad h1 { font-size: 28px; line-height: 1.2; }
+.ad h2 { font-size: 18px; }
+
+.ad-wrap { width: 100%; max-width: 640px; margin: 0 auto; padding-inline: 16px; }
+.ad-top { background: linear-gradient(#1d55ad, #6fa2ec); color: #fff; padding-bottom: 44px; }
+.ad-header { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.ad-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; }
+.ad .ad-logout { border: 0; background: rgba(255, 255, 255, 0.18); color: #fff; }
+.ad-title { padding-top: 6px; }
+.ad-main { padding-bottom: 32px; }
+
+.ad-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: -28px 0 14px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(29, 85, 173, 0.14);
+}
+.ad-tabs a { display: grid; place-items: center; min-height: 44px; border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.ad-tabs a.active { background: var(--brand); color: #fff; font-weight: 700; }
+
+.ad-card, .ad-list li, .ad-stats a {
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 4px 16px rgba(29, 85, 173, 0.07);
+}
+.ad-card { padding: 18px; margin-bottom: 14px; }
+.ad-card summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+
+.ad-form { display: grid; gap: 12px; margin-top: 12px; }
+.ad-form > .ss, .ad-form > .tp { margin: 0; }
+.ad-form label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+.ad input, .ad select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+}
+
+.ad-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ad button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ad .ad-primary { flex: 1; border-color: var(--brand); background: var(--brand); color: #fff; }
+.ad .ad-danger { color: #c0342b; }
+
+.ad-ok, .ad-error { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; }
+.ad-ok { background: #e6f6ec; color: #17653a; }
+.ad-error { background: #fdecea; color: #a52a22; }
+
+.ad .ad-heading { margin: 24px 0 10px; }
+.ad-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.ad-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 16px 18px; }
+.ad-list li > div:first-child { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.ad-list strong { display: block; }
+.ad-list span { color: var(--muted); font-size: 14px; }
+.ad-list .ad-reset { flex-basis: 100%; margin: 0; }
+
+.ad-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.ad-stats a { display: grid; justify-items: center; padding: 16px 8px; color: var(--muted); font-size: 13px; text-decoration: none; }
+.ad-stats strong { color: var(--brand); font-size: 30px; line-height: 1.2; }
+
+.ad-login { display: grid; place-items: center; padding: 16px; background: linear-gradient(#1d55ad, #6fa2ec 45%, #eef3fc 45%); }
+.ad-login .ad-card { width: 100%; max-width: 380px; padding: 24px; margin: 0; }
+.ad-login h1 { margin-top: 12px; }
+.ad-login p { margin: 0; color: var(--muted); }
+.ad-login .ad-error { margin-top: 12px; color: #a52a22; }
+.ad-login a { display: inline-block; margin-top: 16px; color: var(--brand); font-size: 14px; }
